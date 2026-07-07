@@ -1,0 +1,47 @@
+// Alacritty theme export (TOML format)
+
+GutterExports.alacritty = function(p, COLORS, MODE) {
+  const variant = MODE === 'light' ? '-light' : '';
+  const c = COLORS;
+  return [
+    `# GUTTER${variant ? ' (light)' : ''} — Alacritty theme (TOML format)`,
+    `# File: ~/.config/alacritty/gutter${variant}.toml`,
+    `# Import with:  import = ["~/.config/alacritty/gutter${variant}.toml"]`,
+    "",
+    "[colors.primary]",
+    `background = "${p.bg_dark}"`,
+    `foreground = "${p.fg}"`,
+    "",
+    "[colors.cursor]",
+    `text   = "${p.bg_dark}"`,
+    `cursor = "${p.yellow}"`,
+    "",
+    "[colors.selection]",
+    `text       = "${p.sel_fg}"`,
+    `background = "${p.sel_bg}"`,
+    "",
+    "[colors.normal]",
+    `black   = "${c.normal[0].hex}"`,
+    `red     = "${c.normal[1].hex}"`,
+    `green   = "${c.normal[2].hex}"`,
+    `yellow  = "${c.normal[3].hex}"   # anchor ★`,
+    `blue    = "${c.normal[4].hex}"`,
+    `magenta = "${c.normal[5].hex}"`,
+    `cyan    = "${c.normal[6].hex}"`,
+    `white   = "${c.normal[7].hex}"`,
+    "",
+    "[colors.bright]",
+    `black   = "${c.bright[0].hex}"`,
+    `red     = "${c.bright[1].hex}"`,
+    `green   = "${c.bright[2].hex}"`,
+    `yellow  = "${c.bright[3].hex}"`,
+    `blue    = "${c.bright[4].hex}"`,
+    `magenta = "${c.bright[5].hex}"`,
+    `cyan    = "${c.bright[6].hex}"`,
+    `white   = "${c.bright[7].hex}"`,
+    "",
+    "[colors.search.matches]",
+    `background = "${p.yellow}"`,
+    `foreground = "${p.bg_dark}"`,
+  ].join("\n");
+}

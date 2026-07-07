@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gutter — Wallpapers</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2714%27%20fill%3D%27%2314160f%27%20stroke%3D%27%232a2e22%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2715%27%20y%3D%2719%27%20width%3D%277%27%20height%3D%2726%27%20rx%3D%273%27%20fill%3D%27%23859900%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2744%27%20font-family%3D%27ui-monospace%2Cmonospace%27%20font-weight%3D%27700%27%20font-size%3D%2730%27%20fill%3D%27%23d7dbcd%27%3Eg%3C/text%3E%3Ctext%20x%3D%2741%27%20y%3D%2744%27%20font-family%3D%27ui-monospace%2Cmonospace%27%20font-weight%3D%27700%27%20font-size%3D%2730%27%20fill%3D%27%23859900%27%3E_%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>if(localStorage.getItem('gutter-mode')==='light')document.documentElement.classList.add('light-pre');</script>
+<style>html.light-pre body{background:#faf6e8;}
+
+  /* ── Wallpaper grid ── */
+  .wp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 4px;
+  }
+  @media (max-width: 900px) {
+    .wp-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── Wallpaper card ── */
+  .wp-card {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #2a331a;
+    background: #14160b;
+    transition: transform 0.2s cubic-bezier(.4,0,.2,1), box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .wp-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.65), 0 0 0 1px #859900;
+  }
+  body.light .wp-card {
+    border-color: #dccf9f;
+    background: #f1ead2;
+  }
+  body.light .wp-card:hover {
+    box-shadow: 0 16px 48px rgba(120,110,70,0.22), 0 0 0 1px #859900;
+  }
+
+  /* Image wrapper with 16:9 aspect ratio */
+  .wp-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #1c2010;
+    cursor: zoom-in;
+    display: block;
+  }
+  body.light .wp-img-wrap { background: #e8dfc0; }
+
+  .wp-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s cubic-bezier(.4,0,.2,1), filter 0.25s;
+  }
+  .wp-card:hover .wp-img {
+    transform: scale(1.03);
+    filter: brightness(1.06);
+  }
+
+  /* Hover overlay with "View full size" hint */
+  .wp-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 22, 11, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .wp-card:hover .wp-img-overlay { opacity: 1; }
+  .wp-img-overlay span {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #d8d0aa;
+    background: rgba(20, 22, 11, 0.75);
+    border: 1px solid #859900;
+    border-radius: 5px;
+    padding: 6px 14px;
+  }
+  body.light .wp-img-overlay { background: rgba(250, 246, 232, 0.45); }
+  body.light .wp-img-overlay span { background: rgba(241, 234, 210, 0.85); color: #33331f; }
+
+  /* Card footer */
+  .wp-info {
+    padding: 14px 16px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid #2a331a;
+    background: #1c2010;
+  }
+  body.light .wp-info {
+    border-top-color: #dccf9f;
+    background: #efe6cc;
+  }
+
+  .wp-name {
+    font-size: 12px;
+    color: #d8d0aa;
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  body.light .wp-name { color: #33331f; }
+
+  .wp-badge {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+  .wp-badge.dark-badge {
+    background: #1f2812;
+    color: #99cc22;
+    border: 1px solid #3a4a1e;
+  }
+  .wp-badge.light-badge {
+    background: #f1ead2;
+    color: #5f6e00;
+    border: 1px solid #cfc290;
+  }
+  body.light .wp-badge.dark-badge {
+    background: #242914;
+    color: #6aaa00;
+    border-color: #3a4a1e;
+  }
+  body.light .wp-badge.light-badge {
+    background: #f7f1df;
+    color: #5f6e00;
+    border-color: #cfc290;
+  }
+
+  /* Download button */
+  .wp-dl {
+    flex-shrink: 0;
+    display: inline-block;
+    background: #242914;
+    border: 1px solid #859900;
+    border-radius: 6px;
+    color: #859900;
+    font-family: inherit;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 6px 13px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .wp-dl:hover {
+    background: #859900;
+    color: #14160b;
+  }
+  body.light .wp-dl {
+    background: #e8dfc0;
+    border-color: #859900;
+    color: #5f6e00;
+  }
+  body.light .wp-dl:hover {
+    background: #859900;
+    color: #faf6e8;
+  }
+
+  /* Full-size lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(10, 12, 7, 0.92);
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.8);
+    border: 1px solid #2a331a;
+    cursor: default;
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    font-size: 22px;
+    color: #7c7a50;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.15s;
+    background: none;
+    border: none;
+    font-family: inherit;
+  }
+  .lightbox-close:hover { color: #d8d0aa; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <h1 class="logo" aria-label="gutter"><span class="logo-bar" aria-hidden="true"></span><span class="logo-g">g</span><span class="logo-rest">utter</span><span class="logo-cursor" aria-hidden="true">_</span></h1>
+    <button id="modeToggle" class="mode-toggle" onclick="toggleMode()" role="switch" aria-checked="false" aria-label="Toggle light and dark mode" title="Toggle light / dark">
+      <span class="mt-track">
+        <span class="mt-thumb">
+          <svg class="mt-icon mt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.2 8.2 0 1 1 9.8 3.5a6.4 6.4 0 0 0 10.7 10.7z" fill="currentColor"/></svg>
+          <svg class="mt-icon mt-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.6"/><line x1="12" y1="19.4" x2="12" y2="22"/><line x1="2" y1="12" x2="4.6" y2="12"/><line x1="19.4" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="6.8" y2="6.8"/><line x1="17.2" y1="17.2" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="17.2" y2="6.8"/><line x1="6.8" y1="17.2" x2="4.9" y2="19.1"/></g></svg>
+        </span>
+      </span>
+    </button>
+  </div>
+  <div class="tagline">| Olive warmth ..., Forest depths 🌳</div>
+  <div class="anchor-badge">
+    <span class="anchor-preview"></span><span id="anchorBadge">DARK · #859900 anchor</span>
+  </div>
+  <nav class="site-nav" aria-label="Site navigation">
+    <a href="index.html">Theme</a>
+    <a href="wallpapers.html" class="active" aria-current="page">Wallpapers</a>
+  </nav>
+</div>
+
+<!-- WALLPAPERS -->
+<div class="section-label">Wallpapers — Desktop &amp; Terminal Backdrops</div>
+<div class="wp-grid">
+
+  <div class="wp-card">
+    <a class="wp-img-wrap" onclick="openLightbox('assets/walls/gutter-cluster-dark.png')" role="button" tabindex="0" aria-label="View Gutter Cluster full size">
+      <img src="assets/walls/gutter-cluster-dark.png" alt="Gutter Cluster — Dark wallpaper featuring a cluster of nature-themed icons" class="wp-img" loading="lazy">
+      <div class="wp-img-overlay"><span>View Full Size</span></div>
+    </a>
+    <div class="wp-info">
+      <span class="wp-name">Gutter Cluster <span class="wp-badge dark-badge">Dark</span></span>
+      <a href="assets/walls/gutter-cluster-dark.png" download="gutter-cluster-dark.png" class="wp-dl">↓ Download</a>
+    </div>
+  </div>
+
+  <div class="wp-card">
+    <a class="wp-img-wrap" onclick="openLightbox('assets/walls/gutter-doodles-light.png')" role="button" tabindex="0" aria-label="View Gutter Doodles full size">
+      <img src="assets/walls/gutter-doodles-light.png" alt="Gutter Doodles — Light wallpaper featuring line-art icons on a warm cream background" class="wp-img" loading="lazy">
+      <div class="wp-img-overlay"><span>View Full Size</span></div>
+    </a>
+    <div class="wp-info">
+      <span class="wp-name">Gutter Doodles <span class="wp-badge light-badge">Light</span></span>
+      <a href="assets/walls/gutter-doodles-light.png" download="gutter-doodles-light.png" class="wp-dl">↓ Download</a>
+    </div>
+  </div>
+
+  <div class="wp-card">
+    <a class="wp-img-wrap" onclick="openLightbox('assets/walls/gutter-glyphs-dark.png')" role="button" tabindex="0" aria-label="View Gutter Glyphs full size">
+      <img src="assets/walls/gutter-glyphs-dark.png" alt="Gutter Glyphs — Dark wallpaper with scattered code symbols and glyphs" class="wp-img" loading="lazy">
+      <div class="wp-img-overlay"><span>View Full Size</span></div>
+    </a>
+    <div class="wp-info">
+      <span class="wp-name">Gutter Glyphs <span class="wp-badge dark-badge">Dark</span></span>
+      <a href="assets/walls/gutter-glyphs-dark.png" download="gutter-glyphs-dark.png" class="wp-dl">↓ Download</a>
+    </div>
+  </div>
+
+  <div class="wp-card">
+    <a class="wp-img-wrap" onclick="openLightbox('assets/walls/gutter-prompt-dark.png')" role="button" tabindex="0" aria-label="View Gutter Prompt full size">
+      <img src="assets/walls/gutter-prompt-dark.png" alt="Gutter Prompt — Dark wallpaper with a minimal terminal prompt cursor" class="wp-img" loading="lazy">
+      <div class="wp-img-overlay"><span>View Full Size</span></div>
+    </a>
+    <div class="wp-info">
+      <span class="wp-name">Gutter Prompt <span class="wp-badge dark-badge">Dark</span></span>
+      <a href="assets/walls/gutter-prompt-dark.png" download="gutter-prompt-dark.png" class="wp-dl">↓ Download</a>
+    </div>
+  </div>
+
+  <div class="wp-card">
+    <a class="wp-img-wrap" onclick="openLightbox('assets/walls/gutter-sprout-dark.png')" role="button" tabindex="0" aria-label="View Gutter Sprout full size">
+      <img src="assets/walls/gutter-sprout-dark.png" alt="Gutter Sprout — Dark wallpaper with a centered sprout icon and sparkles" class="wp-img" loading="lazy">
+      <div class="wp-img-overlay"><span>View Full Size</span></div>
+    </a>
+    <div class="wp-info">
+      <span class="wp-name">Gutter Sprout <span class="wp-badge dark-badge">Dark</span></span>
+      <a href="assets/walls/gutter-sprout-dark.png" download="gutter-sprout-dark.png" class="wp-dl">↓ Download</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  GUTTER — anchored on <span>#859900</span> &nbsp;·&nbsp; Olive warmth, Forest depths
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="Full size wallpaper view">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  // ── Light / dark toggle ──────────────────────────────────────────────
+  let MODE = 'dark';
+  function applyMode(m) {
+    MODE = m;
+    document.body.classList.toggle('light', MODE === 'light');
+    const badge = document.getElementById('anchorBadge');
+    if (badge) badge.textContent = (MODE === 'light' ? 'LIGHT' : 'DARK') + ' · #859900 anchor';
+    const tbtn = document.getElementById('modeToggle');
+    if (tbtn) tbtn.setAttribute('aria-checked', MODE === 'light' ? 'true' : 'false');
+  }
+  function toggleMode() {
+    applyMode(MODE === 'dark' ? 'light' : 'dark');
+    localStorage.setItem('gutter-mode', MODE);
+  }
+  // Restore persisted mode on load
+  const _saved = localStorage.getItem('gutter-mode');
+  if (_saved === 'light') applyMode('light');
+  document.documentElement.classList.remove('light-pre');
+
+  // ── Lightbox ──────────────────────────────────────────────────────────
+  function openLightbox(src) {
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightboxImg');
+    img.src = src;
+    img.alt = src.split('/').pop().replace(/-/g, ' ').replace('.png', '');
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  // Close lightbox on Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+  // Prevent click on image from closing lightbox
+  document.getElementById('lightboxImg').addEventListener('click', e => e.stopPropagation());
+  // Keyboard activation for image wrappers
+  document.querySelectorAll('.wp-img-wrap').forEach(el => {
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  });
+</script>
+</body>
+</html>

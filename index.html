@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gutter — Olive Warmth, Forest Depths</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2714%27%20fill%3D%27%2314160f%27%20stroke%3D%27%232a2e22%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%2715%27%20y%3D%2719%27%20width%3D%277%27%20height%3D%2726%27%20rx%3D%273%27%20fill%3D%27%23859900%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2744%27%20font-family%3D%27ui-monospace%2Cmonospace%27%20font-weight%3D%27700%27%20font-size%3D%2730%27%20fill%3D%27%23d7dbcd%27%3Eg%3C/text%3E%3Ctext%20x%3D%2741%27%20y%3D%2744%27%20font-family%3D%27ui-monospace%2Cmonospace%27%20font-weight%3D%27700%27%20font-size%3D%2730%27%20fill%3D%27%23859900%27%3E_%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>if(localStorage.getItem('gutter-mode')==='light')document.documentElement.classList.add('light-pre');</script>
+<style>html.light-pre body{background:#faf6e8;}</style>
+</head>
+<body id="pageBody">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <h1 class="logo" aria-label="gutter"><span class="logo-bar" aria-hidden="true"></span><span class="logo-g">g</span><span class="logo-rest">utter</span><span class="logo-cursor" aria-hidden="true">_</span></h1>
+    <button id="modeToggle" class="mode-toggle" onclick="toggleMode()" role="switch" aria-checked="false" aria-label="Toggle light and dark mode" title="Toggle light / dark">
+      <span class="mt-track">
+        <span class="mt-thumb">
+          <svg class="mt-icon mt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.2 8.2 0 1 1 9.8 3.5a6.4 6.4 0 0 0 10.7 10.7z" fill="currentColor"/></svg>
+          <svg class="mt-icon mt-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.6"/><line x1="12" y1="19.4" x2="12" y2="22"/><line x1="2" y1="12" x2="4.6" y2="12"/><line x1="19.4" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="6.8" y2="6.8"/><line x1="17.2" y1="17.2" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="17.2" y2="6.8"/><line x1="6.8" y1="17.2" x2="4.9" y2="19.1"/></g></svg>
+        </span>
+      </span>
+    </button>
+  </div>
+  <div class="tagline">| Olive warmth ..., Forest depths 🌳</div>
+  <div class="anchor-badge">
+    <span class="anchor-preview"></span><span id="anchorBadge">DARK · #859900 anchor</span>
+  </div>
+  <nav class="site-nav" aria-label="Site navigation">
+    <a href="index.html" class="active" aria-current="page">Theme</a>
+    <a href="wallpapers.html">Wallpapers</a>
+  </nav>
+</div>
+
+<!-- NORMAL 8 -->
+<div class="section-label">Normal — ANSI 0–7</div>
+<div class="palette" id="normalPalette"></div>
+
+<!-- BRIGHT 8 -->
+<div class="section-label">Bright — ANSI 8–15</div>
+<div class="palette" id="brightPalette"></div>
+
+<!-- BASE TONES -->
+<div class="section-label">Base Tones — Backgrounds &amp; UI</div>
+<div class="palette palette-5" id="basePalette"></div>
+
+<div class="divider"></div>
+
+<!-- TERMINAL PREVIEW -->
+<div class="section-label">Terminal Preview</div>
+<div class="terminal">
+  <div class="term-bar">
+    <div class="dot" style="background:#e86050"></div>
+    <div class="dot" style="background:#c8a820"></div>
+    <div class="dot" style="background:#6aaa00"></div>
+    <div class="term-title">gutter — gcc</div>
+  </div>
+  <div class="term-body">
+<span class="cm">// syntax highlight preview</span><br>
+<span class="op">#</span><span class="kw">include</span> <span class="st">&lt;stdio.h&gt;</span><br>
+<span class="op">#</span><span class="kw">include</span> <span class="st">&lt;string.h&gt;</span><br>
+<br>
+<span class="kw">typedef struct</span> <span class="op">{</span><br>
+<span class="op">&nbsp;&nbsp;</span><span class="kw">const</span> <span class="kw">char</span> <span class="op">*name;</span><br>
+<span class="op">&nbsp;&nbsp;</span><span class="kw">const</span> <span class="kw">char</span> <span class="op">*hex;</span><br>
+<span class="op">} </span><span class="tp">Color</span><span class="op">;</span><br>
+<br>
+<span class="kw">typedef struct</span> <span class="op">{</span><br>
+<span class="op">&nbsp;&nbsp;</span><span class="tp">Color</span><span class="op"> base;</span><br>
+<span class="op">&nbsp;&nbsp;</span><span class="tp">Color</span><span class="op"> anchor;</span><br>
+<span class="op">&nbsp;&nbsp;</span><span class="kw">double</span><span class="op"> contrast;</span><br>
+<span class="op">} </span><span class="tp">ColorScheme</span><span class="op">;</span><br>
+<br>
+<span class="tp">ColorScheme</span> <span class="fn">build_palette</span><span class="op">(</span><span class="kw">const</span> <span class="kw">char</span><span class="op"> *anchor) {</span><br>
+<span class="op">&nbsp;&nbsp;// </span><span class="cm">complement = 244° (blue-violet), triadic = cyan + magenta</span><br>
+<span class="op">&nbsp;&nbsp;</span><span class="tp">ColorScheme</span><span class="op"> cs;</span><br>
+<span class="op">&nbsp;&nbsp;cs.base&nbsp;&nbsp;&nbsp;= (</span><span class="tp">Color</span><span class="op">){</span><span class="st">"black"</span><span class="op">, </span><span class="st">"#14160b"</span><span class="op">};</span><span class="cm">  // deep forest black</span><br>
+<span class="op">&nbsp;&nbsp;cs.anchor = (</span><span class="tp">Color</span><span class="op">){</span><span class="st">"yellow"</span><span class="op">, </span><span class="st">"#859900"</span><span class="op">};</span><span class="cm"> // our star ★</span><br>
+<span class="op">&nbsp;&nbsp;cs.contrast = </span><span class="nu">0.72</span><span class="op">;</span><br>
+<span class="op">&nbsp;&nbsp;</span><span class="kw">return</span><span class="op"> cs;</span><br>
+<span class="op">}</span><br>
+<br>
+<span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">void</span><span class="op">) {</span><br>
+<span class="op">&nbsp;&nbsp;</span><span class="tp">ColorScheme</span><span class="op"> gutter = </span><span class="fn">build_palette</span><span class="op">(</span><span class="st">"#859900"</span><span class="op">);</span><br>
+<span class="op">&nbsp;&nbsp;</span><span class="fn">printf</span><span class="op">(</span><span class="st">"Anchor: %s (%s)\n"</span><span class="op">, gutter.anchor.name, gutter.anchor.hex);</span><br>
+<span class="op">&nbsp;&nbsp;</span><span class="kw">return</span><span class="op"> </span><span class="nu">0</span><span class="op">;</span><br>
+<span class="op">}</span><br>
+<br>
+<span class="prompt">❯</span> <span class="fn">gcc</span> <span class="kw">-Wall</span> <span class="st">palette.c</span> <span class="kw">-o</span> <span class="st">palette</span> <span class="op">&amp;&amp; ./palette</span><br>
+<span class="wh">Anchor:</span> <span class="tp">yellow</span> <span class="op">(</span><span class="st">#859900</span><span class="op">)</span><br>
+<span class="prompt">❯</span><span class="cursor"></span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EXPORT -->
+<div class="section-label">Export Configs</div>
+<div class="export-tabs">
+  <button class="tab-btn active" onclick="showTab('hex')">Hex Table</button>
+  <button class="tab-btn" onclick="showTab('vscode')">VS Code</button>
+  <button class="tab-btn" onclick="showTab('ddg')">DuckDuckGo</button>
+  <button class="tab-btn" onclick="showTab('nvim')">Neovim</button>
+  <button class="tab-btn" onclick="showTab('lualine')">Lualine</button>
+  <button class="tab-btn" onclick="showTab('vim')">Vim</button>
+  <button class="tab-btn" onclick="showTab('kitty')">Kitty</button>
+  <button class="tab-btn" onclick="showTab('wezterm')">WezTerm</button>
+  <button class="tab-btn" onclick="showTab('wt')">Win Terminal</button>
+  <button class="tab-btn" onclick="showTab('alacritty')">Alacritty</button>
+  <button class="tab-btn" onclick="showTab('iterm')">iTerm2</button>
+</div>
+<div class="tab-select-wrap">
+  <select id="tabSelect" class="tab-select" onchange="showTab(this.value)" aria-label="Choose export config">
+    <option value="hex">Hex Table</option>
+    <option value="vscode">VS Code</option>
+    <option value="ddg">DuckDuckGo</option>
+    <option value="nvim">Neovim</option>
+    <option value="lualine">Lualine</option>
+    <option value="vim">Vim</option>
+    <option value="kitty">Kitty</option>
+    <option value="wezterm">WezTerm</option>
+    <option value="wt">Win Terminal</option>
+    <option value="alacritty">Alacritty</option>
+    <option value="iterm">iTerm2</option>
+  </select>
+</div>
+<div class="export-box" id="exportBox">
+  <button class="copy-all-btn" id="copyBtn" onclick="copyExport()">⧉ COPY</button><span id="exportContent"></span>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  GUTTER — anchored on <span>#859900</span> &nbsp;·&nbsp; 16 ANSI + base tones
+</div>
+
+
+<script>window.GutterExports = {};</script>
+<script src="assets/exports/hex.js"></script>
+<script src="assets/exports/vscode.js"></script>
+<script src="assets/exports/ddg.js"></script>
+<script src="assets/exports/nvim.js"></script>
+<script src="assets/exports/lualine.js"></script>
+<script src="assets/exports/vim.js"></script>
+<script src="assets/exports/kitty.js"></script>
+<script src="assets/exports/wezterm.js"></script>
+<script src="assets/exports/wt.js"></script>
+<script src="assets/exports/alacritty.js"></script>
+<script src="assets/exports/iterm.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
